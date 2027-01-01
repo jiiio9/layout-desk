@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>摆放助手</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="toolbar">
+    <button id="btnNew" title="新建布局 (Ctrl+N)">新建</button>
+    <button id="btnOpen" title="打开布局 (Ctrl+O)">打开</button>
+    <button id="btnSave" title="保存布局 (Ctrl+S)">保存</button>
+    <span class="sep"></span>
+    <button data-add="rect" title="添加矩形物品">矩形</button>
+    <button data-add="circle" title="添加圆形物品">圆形</button>
+    <button data-add="ellipse" title="添加椭圆物品">椭圆</button>
+    <button data-add="lshape" title="添加 L 形物品（如转角书桌）">L形</button>
+    <span class="sep"></span>
+    <button id="btnDuplicate" title="复制选中物品 (Ctrl+D)">复制</button>
+    <button id="btnDelete" title="删除选中物品 (Delete)">删除</button>
+    <span class="sep"></span>
+    <label class="chk" title="吸附到底板（桌面/地面）边缘"><input type="checkbox" id="snapBaseEdge">底板边缘</label>
+    <label class="chk" title="吸附到底板 1/2 等分线"><input type="checkbox" id="snapBaseHalf">1/2线</label>
+    <label class="chk" title="吸附到底板 1/3 等分线"><input type="checkbox" id="snapBaseThird">1/3线</label>
+    <label class="chk" title="吸附到其他物品的边缘"><input type="checkbox" id="snapItemEdge">物品边缘</label>
+    <label class="chk" title="吸附到其他物品的中心"><input type="checkbox" id="snapItemCenter">物品中心</label>
+    <label class="chk" title="显示底板 1/2、1/3 参考线"><input type="checkbox" id="showFractions">参考线</label>
+    <span class="spacer"></span>
+    <button id="btnFit" title="画布适应窗口 (Ctrl+0)">适应窗口</button>
+    <span id="zoomLabel">100%</span>
+  </header>
+
+  <div id="main">
+    <div id="editor">
+      <svg id="canvas">
+        <g id="viewport">
+          <g id="base"></g>
+          <g id="items"></g>
+          <g id="guides"></g>
+        </g>
+      </svg>
+      <div id="floatInput" hidden>
+        <span class="fl-label"></span>
+        <input type="number" step="0.5" min="0.1">
+        <span class="fl-unit">厘米</span>
+        <span class="fl-hint">回车确认 · Esc 取消</span>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div class="side-section">
+        <h3>物品属性</h3>
+        <div id="itemProps"></div>
+      </div>
+      <div class="side-section">
+        <h3>底板设置（永远置底）</h3>
+        <div id="baseProps"></div>
+      </div>
+      <div class="side-section">
+        <h3>使用提示</h3>
+        <p class="muted small">拖拽移动物品 · 点击物品边缘修改尺寸 · 拖动边缘直接缩放</p>
+        <p class="muted small">滚轮缩放 · 空格或右键拖拽平移 · 按住 Alt 拖动临时关闭吸附</p>
+        <p class="muted small">方向键微调 1cm · Ctrl+S/O/N 保存/打开/新建</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="statusbar">
+    <span id="statusLeft"></span>
+    <span>拖拽移动 · 点击边改尺寸 · 滚轮缩放 · 空格+拖拽平移</span>
+  </footer>
+
+  <div id="toasts"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/svg-render.js"></script>
+  <script src="js/drag.js"></script>
+  <script src="js/edge-edit.js"></script>
+  <script src="js/persistence.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

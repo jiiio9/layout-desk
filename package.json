@@ -1,0 +1,55 @@
+{
+  "name": "layout-desk",
+  "version": "0.1.0",
+  "author": "Jiiio9",
+  "license": "MIT",
+  "description": "摆放助手 — 桌面与寝室布局设计器",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jiiio9/layout-desk.git"
+  },
+  "homepage": "https://github.com/jiiio9/layout-desk#readme",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/main.js && node --check src/preload/preload.js && node --check src/renderer/js/state.js && node --check src/renderer/js/shapes.js && node --check src/renderer/js/svg-render.js && node --check src/renderer/js/drag.js && node --check src/renderer/js/edge-edit.js && node --check src/renderer/js/persistence.js && node --check src/renderer/js/ui.js && node --check src/renderer/js/app.js && node --check scripts/make-icon.js && node --check scripts/selftest.js && node scripts/selftest.js",
+    "icon": "node scripts/make-icon.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.student.layoutdesk",
+    "productName": "LayoutDesk",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*"
+    ],
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "摆放助手",
+      "artifactName": "LayoutDesk-${version}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "LayoutDesk-${version}-portable.${ext}"
+    }
+  }
+}
